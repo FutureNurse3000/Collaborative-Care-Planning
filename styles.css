@@ -1,44 +1,34 @@
 /* ═══════════════════════════════════════════════════════════════
    Nursing Care Plan Builder — Styles
-   University of Manchester–inspired palette
-   WCAG AA compliant, mobile-first
+   University of Manchester–inspired palette | WCAG AA
 ═══════════════════════════════════════════════════════════════ */
 
-/* ── CSS custom properties ────────────────────────────────────── */
+/* ── Custom properties ────────────────────────────────────────── */
 :root {
-  --purple:        #5c0080;   /* UoM purple — WCAG AA on white */
-  --purple-dark:   #3d0057;
-  --purple-light:  #f4eafa;
-  --gold:          #d4860b;   /* darkened for AA contrast on white */
-  --gold-bg:       #F5A800;   /* gold background (used on buttons with dark text) */
-  --gold-hover:    #c07800;
-  --text:          #1a1a1a;
-  --text-muted:    #595959;
-  --bg:            #ffffff;
-  --bg-offset:     #f8f8f8;
-  --border:        #767676;
-  --border-light:  #d0d0d0;
-  --focus-ring:    #d4860b;
-  --example-bg:    #faf6fe;
-  --example-border:#8a45b5;
-  --radius:        4px;
-  --radius-lg:     8px;
-  --shadow:        0 2px 8px rgba(0,0,0,0.10);
+  --purple:          #5c0080;
+  --purple-dark:     #3d0057;
+  --purple-mid:      #8a45b5;
+  --purple-light:    #f4eafa;
+  --gold-bg:         #F5A800;
+  --gold-hover:      #c07800;
+  --gold-text:       #7a4e00;   /* gold used as text — AA on white */
+  --text:            #1a1a1a;
+  --text-muted:      #595959;
+  --bg:              #ffffff;
+  --bg-offset:       #f7f7f7;
+  --border:          #767676;
+  --border-light:    #d0d0d0;
+  --focus-ring:      #d4860b;
+  --error:           #b91c1c;
+  --radius:          4px;
+  --radius-lg:       8px;
+  --radius-xl:       12px;
+  --shadow-card:     0 1px 4px rgba(0,0,0,0.10), 0 0 0 1px rgba(0,0,0,0.04);
 }
 
-/* ── Reset & base ─────────────────────────────────────────────── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  font-size: 100%;          /* respects user browser font-size preference */
-  scroll-behavior: smooth;
-}
+/* ── Reset ────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 100%; scroll-behavior: smooth; }
 
 body {
   font-family: Georgia, 'Times New Roman', serif;
@@ -48,66 +38,52 @@ body {
   background: var(--bg);
 }
 
-/* ── Focus styles — highly visible ───────────────────────────── */
+/* ── Focus ────────────────────────────────────────────────────── */
 :focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
   border-radius: var(--radius);
 }
 
-/* ── Typography ────────────────────────────────────────────────── */
-h1 {
-  font-size: clamp(1.4rem, 4vw, 2rem);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-h2 {
-  font-size: clamp(1.1rem, 3vw, 1.4rem);
-  font-weight: 700;
-  color: var(--purple);
-  margin-bottom: 0.5rem;
-}
-
-p {
-  margin-bottom: 0.75rem;
-}
+/* ── Typography ───────────────────────────────────────────────── */
+h1 { font-size: clamp(1.35rem, 4vw, 1.9rem); font-weight: 700; line-height: 1.2; }
+h2 { font-size: clamp(1.05rem, 3vw, 1.35rem); font-weight: 700; color: var(--purple); margin-bottom: 0.5rem; }
+h3 { font-size: 1.05rem; font-weight: 700; color: var(--purple-dark); }
+p  { margin-bottom: 0.75rem; }
 
 /* ── Site header ──────────────────────────────────────────────── */
-.site-header {
-  background: var(--purple);
-  color: #ffffff;
-  padding: 1.5rem 1rem;
-}
-
-.header-inner {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.header-subtitle {
-  font-size: 0.95rem;
-  opacity: 0.88;
-  margin: 0;
-  font-style: italic;
-}
+.site-header { background: var(--purple); color: #fff; padding: 1.5rem 1rem; }
+.header-inner { max-width: 860px; margin: 0 auto; }
+.header-subtitle { font-size: 0.92rem; opacity: 0.88; margin: 0; font-style: italic; }
 
 /* ── Main layout ──────────────────────────────────────────────── */
 main {
-  max-width: 800px;
+  max-width: 860px;
   margin: 0 auto;
   padding: 2rem 1rem 3rem;
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 1.5rem;
 }
 
 /* ── Hint text ────────────────────────────────────────────────── */
 .hint {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
   line-height: 1.6;
+}
+
+/* ── Validation errors ────────────────────────────────────────── */
+.validation-error {
+  color: var(--error);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: var(--radius);
 }
 
 /* ── Buttons ──────────────────────────────────────────────────── */
@@ -115,191 +91,267 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.55rem 1.2rem;
+  padding: 0.55rem 1.25rem;
   font-size: 0.95rem;
   font-family: inherit;
   font-weight: 600;
   border-radius: var(--radius);
   cursor: pointer;
   border: 2px solid transparent;
-  text-decoration: none;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
   white-space: nowrap;
 }
 
-/* Gold primary — used for the main generate action */
-.btn-primary {
-  background: var(--gold-bg);
-  color: #1a1a1a;
-  border-color: var(--gold-bg);
-}
-.btn-primary:hover {
-  background: var(--gold-hover);
-  border-color: var(--gold-hover);
-}
+.btn-primary { background: var(--gold-bg); color: #1a1a1a; border-color: var(--gold-bg); }
+.btn-primary:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
 
-/* Outline — used for show/hide and print */
-.btn-outline {
-  background: transparent;
-  color: var(--purple);
-  border-color: var(--purple);
-}
-.btn-outline:hover {
-  background: var(--purple-light);
-}
+.btn-outline { background: transparent; color: var(--purple); border-color: var(--purple); }
+.btn-outline:hover { background: var(--purple-light); }
 
-/* Ghost — low-emphasis actions */
-.btn-ghost {
-  background: transparent;
-  color: var(--text-muted);
-  border-color: var(--border-light);
-}
-.btn-ghost:hover {
-  background: var(--bg-offset);
-}
+.btn-ghost { background: transparent; color: var(--text-muted); border-color: var(--border-light); }
+.btn-ghost:hover { background: var(--bg-offset); }
 
-.btn-large {
-  padding: 0.75rem 2rem;
-  font-size: 1.05rem;
-}
+.btn-large { padding: 0.75rem 2rem; font-size: 1rem; }
 
-.btn-add {
-  margin-top: 1rem;
-  font-weight: 600;
-}
+.step-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; padding-top: 1.5rem; }
 
-/* ── EXAMPLE CARE PLAN ────────────────────────────────────────── */
-.example-wrapper {
-  border: 2px solid var(--example-border);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem 1.5rem;
-  background: var(--example-bg);
-}
-
-.example-toggle-row {
+/* ── Steps indicator ──────────────────────────────────────────── */
+.steps-indicator {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 0.5rem;
-}
-
-.example-heading {
-  margin: 0;
-  color: var(--purple);
-}
-
-.example-card {
-  margin-top: 1.25rem;
-  border-top: 2px solid var(--example-border);
-  padding-top: 1.25rem;
-}
-
-.example-label {
-  display: inline-block;
-  background: var(--purple);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.7rem;
-  border-radius: 20px;
-  margin-bottom: 1.25rem;
-}
-
-.example-field {
-  margin-bottom: 1.25rem;
-}
-
-.example-field-name {
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--purple);
-  margin-bottom: 0.4rem;
-}
-
-.example-field p {
-  margin-bottom: 0.4rem;
-}
-
-.example-interventions {
-  padding-left: 1.25rem;
-}
-
-.example-interventions li {
-  margin-bottom: 1rem;
-}
-
-.example-int-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.25rem;
-}
-
-/* ── FORM ─────────────────────────────────────────────────────── */
-.form-wrapper {
-  display: flex;
-  flex-direction: column;
   gap: 0;
+  background: var(--bg-offset);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1.25rem;
+  max-width: 460px;
 }
 
-.section-heading {
-  margin-bottom: 0.4rem;
-}
-
-/* fieldset resets */
-fieldset {
-  border: none;
-  padding: 0;
-  margin: 0 0 2rem 0;
-}
-
-legend {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--purple);
-  margin-bottom: 0.6rem;
+.step-item {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  width: 100%;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--purple-light);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
-.legend-number {
+.step-item[aria-current="step"] { color: var(--purple); }
+
+.step-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 1.6rem;
   height: 1.6rem;
-  background: var(--purple);
-  color: #ffffff;
   border-radius: 50%;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
+  background: var(--border-light);
+  color: var(--text-muted);
   flex-shrink: 0;
 }
 
+.step-item[aria-current="step"] .step-num {
+  background: var(--purple);
+  color: #fff;
+}
+
+.step-item.complete .step-num {
+  background: var(--purple-mid);
+  color: #fff;
+}
+
+.step-item.complete { color: var(--purple-mid); }
+
+.step-divider { flex: 1; height: 2px; background: var(--border-light); margin: 0 0.75rem; min-width: 1.5rem; }
+
+/* ── Student name / date row ──────────────────────────────────── */
+.student-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.field-group { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 180px; }
+
 .field-label {
-  display: block;
+  font-size: 0.88rem;
   font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 0.4rem;
   color: var(--text);
 }
 
-.required {
-  color: var(--purple);
-  margin-left: 0.15rem;
+input[type="text"],
+input[type="date"] {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color 0.15s;
 }
+
+input[type="text"]:hover,
+input[type="date"]:hover { border-color: var(--purple); }
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+  border-color: var(--purple);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212,134,11,0.4);
+}
+
+/* ── Patient scenario card ────────────────────────────────────── */
+.scenario-card {
+  background: var(--purple-light);
+  border: 2px solid var(--purple-mid);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.scenario-label {
+  display: inline-block;
+  background: var(--purple);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  margin-bottom: 0.6rem;
+}
+
+.scenario-heading {
+  color: var(--purple-dark);
+  margin-bottom: 0.6rem;
+}
+
+.scenario-text { margin-bottom: 0.75rem; }
+
+.scenario-findings-list {
+  padding-left: 1.3rem;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.scenario-findings-list li { margin-bottom: 0.25rem; }
+
+/* ── Section heading ──────────────────────────────────────────── */
+.section-heading { margin-bottom: 0.4rem; }
+
+/* ── Problem selection cards ──────────────────────────────────── */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.problem-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  user-select: none;
+  box-shadow: var(--shadow-card);
+}
+
+.problem-card:hover {
+  border-color: var(--purple-mid);
+  background: var(--purple-light);
+}
+
+.problem-card:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.problem-card.selected {
+  border-color: var(--purple);
+  background: var(--purple-light);
+  box-shadow: 0 0 0 3px rgba(92,0,128,0.15);
+}
+
+.problem-check {
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  margin-top: 0.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.problem-card.selected .problem-check {
+  background: var(--purple);
+  border-color: var(--purple);
+}
+
+.problem-check::after {
+  content: '';
+  display: none;
+  width: 0.4rem;
+  height: 0.65rem;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(42deg) translate(-1px, -1px);
+}
+
+.problem-card.selected .problem-check::after { display: block; }
+
+.problem-card-body { flex: 1; }
+
+.problem-card-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+
+.problem-card-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Planning sections (Step 2) ───────────────────────────────── */
+.planning-section {
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--purple);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.5rem;
+  background: var(--bg);
+  box-shadow: var(--shadow-card);
+}
+
+.planning-section-heading {
+  font-size: 1.1rem;
+  color: var(--purple);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Goal textarea */
+.goal-group { margin-bottom: 1.25rem; }
+
+.goal-group .field-label { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem; display: block; }
 
 textarea {
   width: 100%;
@@ -312,239 +364,342 @@ textarea {
   background: var(--bg);
   color: var(--text);
   resize: vertical;
-  min-height: 7rem;
+  min-height: 5rem;
   transition: border-color 0.15s;
+  margin-bottom: 0.25rem;
 }
 
-textarea:hover {
-  border-color: var(--purple);
-}
+textarea:hover { border-color: var(--purple); }
 
 textarea:focus {
   border-color: var(--purple);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(212, 134, 11, 0.45);
+  box-shadow: 0 0 0 3px rgba(212,134,11,0.4);
 }
 
-textarea::placeholder {
-  color: #909090;
-  font-style: italic;
+textarea::placeholder { color: #909090; font-style: italic; font-size: 0.88rem; }
+
+/* Intervention checklist */
+.interventions-group-label {
   font-size: 0.88rem;
-}
-
-/* ── Intervention blocks ──────────────────────────────────────── */
-.intervention-block {
-  background: var(--bg-offset);
-  border: 1px solid var(--border-light);
-  border-left: 4px solid var(--purple);
-  border-radius: var(--radius-lg);
-  padding: 1.1rem 1.1rem 0.8rem;
-  margin-bottom: 1rem;
-}
-
-.intervention-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.75rem;
-}
-
-.intervention-title {
   font-weight: 700;
-  color: var(--purple);
-  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 0.65rem;
 }
 
-.btn-remove {
-  background: transparent;
+.interventions-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.intervention-item {
   border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  color: var(--text-muted);
-  font-size: 0.82rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.intervention-item:has(.intervention-checkbox:checked) {
+  border-color: var(--purple-mid);
+}
+
+.intervention-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
   cursor: pointer;
-  padding: 0.2rem 0.6rem;
-  font-family: inherit;
-  transition: background 0.15s, color 0.15s;
+  background: var(--bg-offset);
+  transition: background 0.12s;
 }
 
-.btn-remove:hover {
-  background: #fdecea;
-  color: #c0392b;
-  border-color: #c0392b;
+.intervention-label:hover { background: var(--purple-light); }
+
+.intervention-checkbox {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+  accent-color: var(--purple);
+  cursor: pointer;
 }
 
-.intervention-block label {
-  display: block;
-  font-weight: 600;
-  font-size: 0.88rem;
-  margin-bottom: 0.3rem;
+.intervention-text {
+  font-size: 0.92rem;
+  line-height: 1.55;
   color: var(--text);
 }
 
-.intervention-block .hint {
-  font-size: 0.84rem;
-  margin-bottom: 0.4rem;
-}
-
-.intervention-block textarea {
-  min-height: 5.5rem;
-  margin-bottom: 0.75rem;
-}
-
-/* ── Form actions ─────────────────────────────────────────────── */
-.form-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  align-items: center;
-  padding-top: 0.5rem;
-}
-
-/* ── SUMMARY SECTION ──────────────────────────────────────────── */
-.summary-section {
-  border: 2px solid var(--purple);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem 1.75rem;
+/* Rationale/evidence panel */
+.rationale-panel {
   background: var(--bg);
-  box-shadow: var(--shadow);
+  border-top: 1px solid var(--border-light);
+  padding: 1rem 1rem 0.75rem;
 }
 
-.summary-hint {
-  font-size: 0.88rem;
-  margin-bottom: 1.25rem;
+.rationale-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }
 
-.summary-field {
-  margin-bottom: 1.5rem;
-}
-
-.summary-field-label {
-  font-size: 0.8rem;
+.rationale-field label {
+  display: block;
+  font-size: 0.83rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--purple);
+  margin-bottom: 0.25rem;
+  color: var(--text);
+}
+
+.rationale-field textarea {
+  min-height: 4.5rem;
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* ── Care plan output (Step 3 — screen) ───────────────────────── */
+.cp-doc {
+  border: 2px solid var(--purple);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.cp-doc-header {
+  background: var(--purple);
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+}
+
+.cp-doc-title {
+  font-size: 1.3rem;
+  font-weight: 700;
   margin-bottom: 0.35rem;
 }
 
-.summary-field p {
-  margin: 0;
-  white-space: pre-wrap;
+.cp-doc-meta {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  opacity: 0.9;
 }
 
-.summary-interventions {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.cp-doc-disclaimer {
+  font-size: 0.78rem;
+  opacity: 0.7;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.cp-scenario-block {
+  background: var(--purple-light);
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.cp-section-tag {
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--purple);
+  margin-bottom: 0.4rem;
+}
+
+.cp-findings-list {
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.cp-findings-list li { margin-bottom: 0.2rem; }
+
+.cp-problem-block {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.cp-problem-block:last-child { border-bottom: none; }
+
+.cp-problem-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.cp-problem-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cp-problem-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--purple-dark);
+}
+
+.cp-field-tag {
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--purple);
+  margin-bottom: 0.3rem;
+}
+
+.cp-goal-block {
+  background: var(--bg-offset);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.cp-goal-block p { margin: 0; font-size: 0.93rem; }
+
+.cp-interventions-list {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.summary-intervention {
+.cp-intervention-block {
   background: var(--bg-offset);
   border-left: 4px solid var(--gold-bg);
   border-radius: var(--radius);
-  padding: 0.8rem 1rem;
+  padding: 0.85rem 1rem;
 }
 
-.summary-int-num {
-  font-size: 0.8rem;
+.cp-int-num {
+  font-size: 0.73rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   color: var(--text-muted);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
 }
 
-.summary-int-pair {
+.cp-int-row {
+  font-size: 0.9rem;
   margin-bottom: 0.35rem;
+  line-height: 1.55;
 }
 
-.summary-int-pair:last-child {
-  margin-bottom: 0;
-}
+.cp-int-row:last-child { margin-bottom: 0; }
 
-.summary-int-pair strong {
-  color: var(--text);
-}
+.cp-int-row strong { color: var(--text); }
 
-.summary-int-pair p {
-  margin: 0;
-  white-space: pre-wrap;
-}
-
-.summary-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-light);
-}
-
-/* ── Site footer ──────────────────────────────────────────────── */
+/* ── Footer ───────────────────────────────────────────────────── */
 .site-footer {
   background: var(--bg-offset);
   border-top: 1px solid var(--border-light);
   text-align: center;
-  padding: 1.1rem 1rem;
+  padding: 1rem;
   font-size: 0.82rem;
   color: var(--text-muted);
 }
 
-/* ── Print styles ─────────────────────────────────────────────── */
-@media print {
-  .site-header,
-  .example-wrapper,
-  .form-wrapper,
-  .summary-actions,
-  .site-footer {
-    display: none !important;
-  }
+/* ── Print / PDF export ───────────────────────────────────────── */
+.no-print { /* classes used on elements to hide from print */ }
 
-  .summary-section {
-    display: block !important;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-  }
+@media print {
+  /* Hide every screen element */
+  .no-print,
+  .site-header,
+  .site-footer,
+  .steps-indicator,
+  #step-1,
+  #step-2,
+  #step-3 .section-heading,
+  #step-3 > p { display: none !important; }
+
+  /* Let step-3 content show */
+  main { padding: 0 !important; max-width: 100% !important; }
+  #step-3 { display: block !important; }
+  [hidden] { display: none !important; }
 
   body {
-    font-size: 12pt;
+    font-size: 10pt;
+    font-family: Arial, Helvetica, sans-serif;
     color: #000;
   }
 
-  .summary-field-label {
-    color: #000;
+  /* Care plan document print layout */
+  .cp-doc {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
   }
 
-  .summary-intervention {
-    border: 1px solid #ccc;
-    border-left: 4px solid #000;
+  .cp-doc-header {
+    background: #000 !important;
+    color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cp-problem-block { page-break-inside: avoid; }
+
+  .cp-problem-number {
+    background: #000 !important;
+    color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cp-intervention-block {
+    border-left: 3px solid #000 !important;
+    background: #f5f5f5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    page-break-inside: avoid;
+  }
+
+  .cp-scenario-block {
+    background: #f0f0f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cp-goal-block {
+    background: #f5f5f5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cp-problem-label,
+  .cp-field-tag,
+  .cp-section-tag { color: #000 !important; }
+
+  @page {
+    margin: 1.8cm 1.5cm;
+    size: A4;
   }
 }
 
-/* ── Responsive adjustments ───────────────────────────────────── */
-@media (max-width: 520px) {
-  .example-toggle-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .rationale-fields { grid-template-columns: 1fr; }
 
-  .form-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
+  .student-row { flex-direction: column; }
 
-  .btn-large {
-    text-align: center;
-    justify-content: center;
-  }
+  .step-actions { flex-direction: column; align-items: stretch; }
+  .step-actions .btn { justify-content: center; text-align: center; }
 
-  .intervention-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
+  .problem-grid { grid-template-columns: 1fr; }
+
+  .steps-indicator { padding: 0.6rem 0.75rem; gap: 0.25rem; }
+  .step-label { display: none; }
 }

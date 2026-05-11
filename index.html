@@ -11,179 +11,113 @@
   <header class="site-header">
     <div class="header-inner">
       <h1>Nursing Care Plan Builder</h1>
-      <p class="header-subtitle">Year 1 — Practice Learning Support</p>
+      <p class="header-subtitle">Year 1 &mdash; Practice Learning Support</p>
     </div>
   </header>
 
   <main id="main-content">
 
-    <!-- ── EXAMPLE CARE PLAN ─────────────────────────────────────── -->
-    <section class="example-wrapper" aria-labelledby="example-heading">
-      <div class="example-toggle-row">
-        <h2 id="example-heading" class="example-heading">Example care plan</h2>
-        <button
-          id="toggle-example"
-          type="button"
-          aria-expanded="false"
-          aria-controls="example-plan"
-          class="btn btn-outline"
-        >
-          Show example care plan
-        </button>
+    <!-- Step progress indicator -->
+    <nav class="steps-indicator" aria-label="Progress through care plan builder">
+      <div class="step-item" id="step-ind-1" aria-current="step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <span class="step-label">Choose problems</span>
       </div>
-      <p class="hint">
-        Not sure where to start? The example shows the kind of language and detail expected at Year 1 level.
-      </p>
+      <div class="step-divider" aria-hidden="true"></div>
+      <div class="step-item" id="step-ind-2">
+        <span class="step-num" aria-hidden="true">2</span>
+        <span class="step-label">Plan care</span>
+      </div>
+      <div class="step-divider" aria-hidden="true"></div>
+      <div class="step-item" id="step-ind-3">
+        <span class="step-num" aria-hidden="true">3</span>
+        <span class="step-label">View &amp; export</span>
+      </div>
+    </nav>
 
-      <div id="example-plan" hidden>
-        <div class="example-card" role="region" aria-label="Example care plan — guidance only">
-          <div class="example-label" aria-hidden="true">Guidance only — read, do not edit</div>
+    <!-- ── STEP 1: Patient scenario + problem selection ───────── -->
+    <section id="step-1" class="step-section" aria-labelledby="step1-heading">
 
-          <div class="example-field">
-            <div class="example-field-name">Patient problem / need</div>
-            <p>Mrs Ahmed (72) is experiencing acute pain following surgical repair of a fractured left hip. She rates her pain as 7 out of 10 at rest and reports difficulty moving her leg.</p>
-          </div>
-
-          <div class="example-field">
-            <div class="example-field-name">Goal / outcome</div>
-            <p>Mrs Ahmed will report a pain level of 3 out of 10 or below within 24 hours of surgery, allowing her to take part in physiotherapy sessions.</p>
-          </div>
-
-          <div class="example-field">
-            <div class="example-field-name">Nursing interventions</div>
-            <ol class="example-interventions">
-              <li>
-                <div class="example-int-label">Intervention 1</div>
-                <p><strong>Intervention:</strong> Assess Mrs Ahmed's pain every two hours using a validated pain scale, and after any movement or physiotherapy session. Record findings in the nursing notes.</p>
-                <p><strong>Rationale:</strong> Regular, structured pain assessment helps the nursing team spot changes quickly and adjust care in response. Using a consistent tool means assessments can be compared over time and shared clearly with the wider team.</p>
-              </li>
-              <li>
-                <div class="example-int-label">Intervention 2</div>
-                <p><strong>Intervention:</strong> Administer prescribed analgesia at the correct time and dosage and document the patient's response within one hour of administration.</p>
-                <p><strong>Rationale:</strong> Timely analgesia reduces unnecessary suffering and supports early movement, which lowers the risk of complications such as pressure ulcers and blood clots. Documenting the response ensures the team can judge whether the current prescription is effective.</p>
-              </li>
-            </ol>
-          </div>
+      <!-- Student name + date (included in exported care plan) -->
+      <div class="student-row">
+        <div class="field-group">
+          <label for="student-name" class="field-label">Your name</label>
+          <input type="text" id="student-name" name="student-name" autocomplete="name" placeholder="e.g. Alex Smith" />
+        </div>
+        <div class="field-group">
+          <label for="student-date" class="field-label">Date</label>
+          <input type="date" id="student-date" name="student-date" />
         </div>
       </div>
-    </section>
 
-    <!-- ── CARE PLAN FORM ────────────────────────────────────────── -->
-    <section class="form-wrapper" aria-labelledby="form-heading">
-      <h2 id="form-heading" class="section-heading">Your care plan</h2>
-      <p class="hint">Work through each section in order. Use the example above if you need guidance on the level of detail expected.</p>
+      <!-- Patient scenario -->
+      <div class="scenario-card" role="region" aria-labelledby="scenario-heading">
+        <div class="scenario-label" aria-hidden="true">Patient scenario</div>
+        <h2 id="scenario-heading" class="scenario-heading" tabindex="-1">Meet your patient</h2>
+        <p id="scenario-context" class="scenario-text"></p>
+        <div id="scenario-assessment" class="scenario-assessment"></div>
+      </div>
 
-      <form id="care-plan-form" novalidate>
+      <!-- Problem selection -->
+      <h2 id="step1-heading" class="section-heading" tabindex="-1">Step 1 &mdash; Choose the problems you will address</h2>
+      <p class="hint">Select the patient problems you think are the priority based on the scenario. You can choose more than one.</p>
 
-        <!-- Patient problem -->
-        <fieldset class="form-section">
-          <legend>
-            <span class="legend-number" aria-hidden="true">1</span>
-            Patient problem or need
-          </legend>
-          <p class="hint" id="hint-problem">
-            Describe what the patient is experiencing — focus on one problem at a time. Think about what you have observed, what the patient has told you, and what is supported by their assessment. For example: pain, reduced mobility, poor nutrition, anxiety.
-          </p>
-          <label for="problem" class="field-label">
-            Describe the patient's problem or need
-            <span class="required" aria-label="required">*</span>
-          </label>
-          <textarea
-            id="problem"
-            name="problem"
-            rows="5"
-            aria-describedby="hint-problem"
-            aria-required="true"
-            placeholder="e.g. Mr Singh is experiencing difficulty eating following his stroke. He reports that food feels dry and hard to swallow."
-          ></textarea>
-        </fieldset>
-
-        <!-- Goal -->
-        <fieldset class="form-section">
-          <legend>
-            <span class="legend-number" aria-hidden="true">2</span>
-            Goal or outcome
-          </legend>
-          <p class="hint" id="hint-goal">
-            Write a realistic, measurable goal for this patient. A good goal says: who will do what, by when, and how you will know it has been achieved. Keep it patient-centred — focus on what the patient will be able to do, not what you will do. Aim for something achievable within a realistic time frame.
-          </p>
-          <label for="goal" class="field-label">
-            What is the goal for this patient?
-            <span class="required" aria-label="required">*</span>
-          </label>
-          <textarea
-            id="goal"
-            name="goal"
-            rows="5"
-            aria-describedby="hint-goal"
-            aria-required="true"
-            placeholder="e.g. Mr Singh will be able to eat a soft diet of at least 500 kcal by day 3, as assessed during meal times."
-          ></textarea>
-        </fieldset>
-
-        <!-- Nursing interventions -->
-        <fieldset class="form-section" id="interventions-fieldset">
-          <legend>
-            <span class="legend-number" aria-hidden="true">3</span>
-            Nursing interventions
-          </legend>
-          <p class="hint" id="hint-interventions">
-            List the nursing actions you will take to help the patient achieve their goal. For each intervention, explain why you are doing it — this is your rationale. Your rationale should link back to evidence or professional guidelines where you can. Add as many interventions as needed.
-          </p>
-
-          <div id="interventions-list" aria-live="polite" aria-relevant="additions">
-            <!-- Interventions are inserted here by app.js -->
-          </div>
-
-          <button
-            type="button"
-            id="add-intervention"
-            class="btn btn-outline btn-add"
-            aria-label="Add another intervention"
-          >
-            + Add another intervention
-          </button>
-        </fieldset>
-
-        <!-- Generate button -->
-        <div class="form-actions">
-          <button type="button" id="generate-btn" class="btn btn-primary btn-large">
-            Generate my care plan summary
-          </button>
-          <button type="button" id="clear-btn" class="btn btn-ghost">
-            Start again
-          </button>
-        </div>
-
-      </form>
-    </section>
-
-    <!-- ── SUMMARY OUTPUT ────────────────────────────────────────── -->
-    <section
-      id="summary"
-      class="summary-section"
-      hidden
-      aria-labelledby="summary-heading"
-      aria-live="polite"
-    >
-      <h2 id="summary-heading" class="section-heading">Your care plan summary</h2>
-      <p class="hint summary-hint">This is a read-only summary of the care plan you have written. You can print this page or copy the text.</p>
-      <div id="summary-content">
+      <div id="problem-grid" class="problem-grid" role="group" aria-label="Patient problems — select all that apply">
         <!-- Populated by app.js -->
       </div>
-      <div class="summary-actions">
-        <button type="button" id="print-btn" class="btn btn-outline" onclick="window.print()">
-          Print this page
+
+      <p id="prob-error" class="validation-error" role="alert" hidden>
+        Please select at least one patient problem before continuing.
+      </p>
+
+      <div class="step-actions">
+        <button type="button" id="btn-1-next" class="btn btn-primary btn-large">
+          Continue to planning &rarr;
         </button>
-        <button type="button" id="edit-btn" class="btn btn-ghost">
-          Go back and edit
-        </button>
+      </div>
+    </section>
+
+    <!-- ── STEP 2: Goal + interventions + rationale/evidence ──── -->
+    <section id="step-2" class="step-section" hidden aria-labelledby="step2-heading">
+      <h2 id="step2-heading" class="section-heading" tabindex="-1">Step 2 &mdash; Plan the care for each problem</h2>
+      <p class="hint">
+        For each problem you selected, review the suggested goal (edit it to suit the patient), then choose the nursing interventions you would carry out.
+        For every intervention you select, add your rationale and supporting evidence.
+      </p>
+
+      <div id="planning-container">
+        <!-- Populated by app.js -->
+      </div>
+
+      <p id="plan-error" class="validation-error" role="alert" hidden></p>
+
+      <div class="step-actions">
+        <button type="button" id="btn-2-back" class="btn btn-ghost">&larr; Back</button>
+        <button type="button" id="btn-2-generate" class="btn btn-primary btn-large">Generate care plan &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ── STEP 3: Care plan output ───────────────────────────── -->
+    <section id="step-3" class="step-section" hidden aria-labelledby="step3-heading">
+      <h2 id="step3-heading" class="section-heading" tabindex="-1">Step 3 &mdash; Your care plan</h2>
+      <p class="hint no-print">
+        Review your completed care plan below. When you are ready, click <strong>Export as PDF</strong> — your browser will open a print dialog where you can choose <strong>Save as PDF</strong>.
+      </p>
+
+      <div id="care-plan-output">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="step-actions no-print">
+        <button type="button" id="btn-3-back" class="btn btn-ghost">&larr; Edit plan</button>
+        <button type="button" id="btn-export" class="btn btn-primary btn-large">Export as PDF</button>
+        <button type="button" id="btn-restart" class="btn btn-ghost">Start again</button>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer no-print">
     <p>Nursing Care Plan Builder &mdash; for learning use only &mdash; no data is saved or stored</p>
   </footer>
 

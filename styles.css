@@ -1,0 +1,550 @@
+/* ═══════════════════════════════════════════════════════════════
+   Nursing Care Plan Builder — Styles
+   University of Manchester–inspired palette
+   WCAG AA compliant, mobile-first
+═══════════════════════════════════════════════════════════════ */
+
+/* ── CSS custom properties ────────────────────────────────────── */
+:root {
+  --purple:        #5c0080;   /* UoM purple — WCAG AA on white */
+  --purple-dark:   #3d0057;
+  --purple-light:  #f4eafa;
+  --gold:          #d4860b;   /* darkened for AA contrast on white */
+  --gold-bg:       #F5A800;   /* gold background (used on buttons with dark text) */
+  --gold-hover:    #c07800;
+  --text:          #1a1a1a;
+  --text-muted:    #595959;
+  --bg:            #ffffff;
+  --bg-offset:     #f8f8f8;
+  --border:        #767676;
+  --border-light:  #d0d0d0;
+  --focus-ring:    #d4860b;
+  --example-bg:    #faf6fe;
+  --example-border:#8a45b5;
+  --radius:        4px;
+  --radius-lg:     8px;
+  --shadow:        0 2px 8px rgba(0,0,0,0.10);
+}
+
+/* ── Reset & base ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;          /* respects user browser font-size preference */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ── Focus styles — highly visible ───────────────────────────── */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+/* ── Typography ────────────────────────────────────────────────── */
+h1 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 0.75rem;
+}
+
+/* ── Site header ──────────────────────────────────────────────── */
+.site-header {
+  background: var(--purple);
+  color: #ffffff;
+  padding: 1.5rem 1rem;
+}
+
+.header-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header-subtitle {
+  font-size: 0.95rem;
+  opacity: 0.88;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ── Main layout ──────────────────────────────────────────────── */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* ── Hint text ────────────────────────────────────────────────── */
+.hint {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: var(--radius);
+  cursor: pointer;
+  border: 2px solid transparent;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+/* Gold primary — used for the main generate action */
+.btn-primary {
+  background: var(--gold-bg);
+  color: #1a1a1a;
+  border-color: var(--gold-bg);
+}
+.btn-primary:hover {
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+}
+
+/* Outline — used for show/hide and print */
+.btn-outline {
+  background: transparent;
+  color: var(--purple);
+  border-color: var(--purple);
+}
+.btn-outline:hover {
+  background: var(--purple-light);
+}
+
+/* Ghost — low-emphasis actions */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border-light);
+}
+.btn-ghost:hover {
+  background: var(--bg-offset);
+}
+
+.btn-large {
+  padding: 0.75rem 2rem;
+  font-size: 1.05rem;
+}
+
+.btn-add {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+/* ── EXAMPLE CARE PLAN ────────────────────────────────────────── */
+.example-wrapper {
+  border: 2px solid var(--example-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  background: var(--example-bg);
+}
+
+.example-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.example-heading {
+  margin: 0;
+  color: var(--purple);
+}
+
+.example-card {
+  margin-top: 1.25rem;
+  border-top: 2px solid var(--example-border);
+  padding-top: 1.25rem;
+}
+
+.example-label {
+  display: inline-block;
+  background: var(--purple);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  margin-bottom: 1.25rem;
+}
+
+.example-field {
+  margin-bottom: 1.25rem;
+}
+
+.example-field-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--purple);
+  margin-bottom: 0.4rem;
+}
+
+.example-field p {
+  margin-bottom: 0.4rem;
+}
+
+.example-interventions {
+  padding-left: 1.25rem;
+}
+
+.example-interventions li {
+  margin-bottom: 1rem;
+}
+
+.example-int-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+}
+
+/* ── FORM ─────────────────────────────────────────────────────── */
+.form-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.section-heading {
+  margin-bottom: 0.4rem;
+}
+
+/* fieldset resets */
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+}
+
+legend {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--purple-light);
+}
+
+.legend-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: var(--purple);
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.field-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+.required {
+  color: var(--purple);
+  margin-left: 0.15rem;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  line-height: 1.6;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  resize: vertical;
+  min-height: 7rem;
+  transition: border-color 0.15s;
+}
+
+textarea:hover {
+  border-color: var(--purple);
+}
+
+textarea:focus {
+  border-color: var(--purple);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 134, 11, 0.45);
+}
+
+textarea::placeholder {
+  color: #909090;
+  font-style: italic;
+  font-size: 0.88rem;
+}
+
+/* ── Intervention blocks ──────────────────────────────────────── */
+.intervention-block {
+  background: var(--bg-offset);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--purple);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.1rem 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.intervention-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.intervention-title {
+  font-weight: 700;
+  color: var(--purple);
+  font-size: 0.95rem;
+}
+
+.btn-remove {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0.2rem 0.6rem;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-remove:hover {
+  background: #fdecea;
+  color: #c0392b;
+  border-color: #c0392b;
+}
+
+.intervention-block label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+
+.intervention-block .hint {
+  font-size: 0.84rem;
+  margin-bottom: 0.4rem;
+}
+
+.intervention-block textarea {
+  min-height: 5.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Form actions ─────────────────────────────────────────────── */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 0.5rem;
+}
+
+/* ── SUMMARY SECTION ──────────────────────────────────────────── */
+.summary-section {
+  border: 2px solid var(--purple);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.summary-hint {
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+}
+
+.summary-field {
+  margin-bottom: 1.5rem;
+}
+
+.summary-field-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--purple);
+  margin-bottom: 0.35rem;
+}
+
+.summary-field p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.summary-interventions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.summary-intervention {
+  background: var(--bg-offset);
+  border-left: 4px solid var(--gold-bg);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+}
+
+.summary-int-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.summary-int-pair {
+  margin-bottom: 0.35rem;
+}
+
+.summary-int-pair:last-child {
+  margin-bottom: 0;
+}
+
+.summary-int-pair strong {
+  color: var(--text);
+}
+
+.summary-int-pair p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.summary-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ── Site footer ──────────────────────────────────────────────── */
+.site-footer {
+  background: var(--bg-offset);
+  border-top: 1px solid var(--border-light);
+  text-align: center;
+  padding: 1.1rem 1rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ── Print styles ─────────────────────────────────────────────── */
+@media print {
+  .site-header,
+  .example-wrapper,
+  .form-wrapper,
+  .summary-actions,
+  .site-footer {
+    display: none !important;
+  }
+
+  .summary-section {
+    display: block !important;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  body {
+    font-size: 12pt;
+    color: #000;
+  }
+
+  .summary-field-label {
+    color: #000;
+  }
+
+  .summary-intervention {
+    border: 1px solid #ccc;
+    border-left: 4px solid #000;
+  }
+}
+
+/* ── Responsive adjustments ───────────────────────────────────── */
+@media (max-width: 520px) {
+  .example-toggle-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-large {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .intervention-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

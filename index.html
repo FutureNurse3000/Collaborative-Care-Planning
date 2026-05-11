@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nursing Care Plan Builder — Year 1</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>Nursing Care Plan Builder</h1>
+      <p class="header-subtitle">Year 1 — Practice Learning Support</p>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ── EXAMPLE CARE PLAN ─────────────────────────────────────── -->
+    <section class="example-wrapper" aria-labelledby="example-heading">
+      <div class="example-toggle-row">
+        <h2 id="example-heading" class="example-heading">Example care plan</h2>
+        <button
+          id="toggle-example"
+          type="button"
+          aria-expanded="false"
+          aria-controls="example-plan"
+          class="btn btn-outline"
+        >
+          Show example care plan
+        </button>
+      </div>
+      <p class="hint">
+        Not sure where to start? The example shows the kind of language and detail expected at Year 1 level.
+      </p>
+
+      <div id="example-plan" hidden>
+        <div class="example-card" role="region" aria-label="Example care plan — guidance only">
+          <div class="example-label" aria-hidden="true">Guidance only — read, do not edit</div>
+
+          <div class="example-field">
+            <div class="example-field-name">Patient problem / need</div>
+            <p>Mrs Ahmed (72) is experiencing acute pain following surgical repair of a fractured left hip. She rates her pain as 7 out of 10 at rest and reports difficulty moving her leg.</p>
+          </div>
+
+          <div class="example-field">
+            <div class="example-field-name">Goal / outcome</div>
+            <p>Mrs Ahmed will report a pain level of 3 out of 10 or below within 24 hours of surgery, allowing her to take part in physiotherapy sessions.</p>
+          </div>
+
+          <div class="example-field">
+            <div class="example-field-name">Nursing interventions</div>
+            <ol class="example-interventions">
+              <li>
+                <div class="example-int-label">Intervention 1</div>
+                <p><strong>Intervention:</strong> Assess Mrs Ahmed's pain every two hours using a validated pain scale, and after any movement or physiotherapy session. Record findings in the nursing notes.</p>
+                <p><strong>Rationale:</strong> Regular, structured pain assessment helps the nursing team spot changes quickly and adjust care in response. Using a consistent tool means assessments can be compared over time and shared clearly with the wider team.</p>
+              </li>
+              <li>
+                <div class="example-int-label">Intervention 2</div>
+                <p><strong>Intervention:</strong> Administer prescribed analgesia at the correct time and dosage and document the patient's response within one hour of administration.</p>
+                <p><strong>Rationale:</strong> Timely analgesia reduces unnecessary suffering and supports early movement, which lowers the risk of complications such as pressure ulcers and blood clots. Documenting the response ensures the team can judge whether the current prescription is effective.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CARE PLAN FORM ────────────────────────────────────────── -->
+    <section class="form-wrapper" aria-labelledby="form-heading">
+      <h2 id="form-heading" class="section-heading">Your care plan</h2>
+      <p class="hint">Work through each section in order. Use the example above if you need guidance on the level of detail expected.</p>
+
+      <form id="care-plan-form" novalidate>
+
+        <!-- Patient problem -->
+        <fieldset class="form-section">
+          <legend>
+            <span class="legend-number" aria-hidden="true">1</span>
+            Patient problem or need
+          </legend>
+          <p class="hint" id="hint-problem">
+            Describe what the patient is experiencing — focus on one problem at a time. Think about what you have observed, what the patient has told you, and what is supported by their assessment. For example: pain, reduced mobility, poor nutrition, anxiety.
+          </p>
+          <label for="problem" class="field-label">
+            Describe the patient's problem or need
+            <span class="required" aria-label="required">*</span>
+          </label>
+          <textarea
+            id="problem"
+            name="problem"
+            rows="5"
+            aria-describedby="hint-problem"
+            aria-required="true"
+            placeholder="e.g. Mr Singh is experiencing difficulty eating following his stroke. He reports that food feels dry and hard to swallow."
+          ></textarea>
+        </fieldset>
+
+        <!-- Goal -->
+        <fieldset class="form-section">
+          <legend>
+            <span class="legend-number" aria-hidden="true">2</span>
+            Goal or outcome
+          </legend>
+          <p class="hint" id="hint-goal">
+            Write a realistic, measurable goal for this patient. A good goal says: who will do what, by when, and how you will know it has been achieved. Keep it patient-centred — focus on what the patient will be able to do, not what you will do. Aim for something achievable within a realistic time frame.
+          </p>
+          <label for="goal" class="field-label">
+            What is the goal for this patient?
+            <span class="required" aria-label="required">*</span>
+          </label>
+          <textarea
+            id="goal"
+            name="goal"
+            rows="5"
+            aria-describedby="hint-goal"
+            aria-required="true"
+            placeholder="e.g. Mr Singh will be able to eat a soft diet of at least 500 kcal by day 3, as assessed during meal times."
+          ></textarea>
+        </fieldset>
+
+        <!-- Nursing interventions -->
+        <fieldset class="form-section" id="interventions-fieldset">
+          <legend>
+            <span class="legend-number" aria-hidden="true">3</span>
+            Nursing interventions
+          </legend>
+          <p class="hint" id="hint-interventions">
+            List the nursing actions you will take to help the patient achieve their goal. For each intervention, explain why you are doing it — this is your rationale. Your rationale should link back to evidence or professional guidelines where you can. Add as many interventions as needed.
+          </p>
+
+          <div id="interventions-list" aria-live="polite" aria-relevant="additions">
+            <!-- Interventions are inserted here by app.js -->
+          </div>
+
+          <button
+            type="button"
+            id="add-intervention"
+            class="btn btn-outline btn-add"
+            aria-label="Add another intervention"
+          >
+            + Add another intervention
+          </button>
+        </fieldset>
+
+        <!-- Generate button -->
+        <div class="form-actions">
+          <button type="button" id="generate-btn" class="btn btn-primary btn-large">
+            Generate my care plan summary
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-ghost">
+            Start again
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ── SUMMARY OUTPUT ────────────────────────────────────────── -->
+    <section
+      id="summary"
+      class="summary-section"
+      hidden
+      aria-labelledby="summary-heading"
+      aria-live="polite"
+    >
+      <h2 id="summary-heading" class="section-heading">Your care plan summary</h2>
+      <p class="hint summary-hint">This is a read-only summary of the care plan you have written. You can print this page or copy the text.</p>
+      <div id="summary-content">
+        <!-- Populated by app.js -->
+      </div>
+      <div class="summary-actions">
+        <button type="button" id="print-btn" class="btn btn-outline" onclick="window.print()">
+          Print this page
+        </button>
+        <button type="button" id="edit-btn" class="btn btn-ghost">
+          Go back and edit
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Nursing Care Plan Builder &mdash; for learning use only &mdash; no data is saved or stored</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
